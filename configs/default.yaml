@@ -44,3 +44,13 @@ m35:
   epsilon: 0.01
   ell_clip_quantile: 0.95
   np_k: 10
+
+m36:
+  seeds: [42, 43, 44, 45, 46]
+  epochs: 250
+  learning_rate: 0.05
+  epsilon: 0.01
+  ell_clip_quantile: 0.95
+  np_k: 10
+  lambda_grid: [0.1, 0.3, 1.0, 3.0]
+  c_alpha_grid: [0.3, 1.0, 3.0]

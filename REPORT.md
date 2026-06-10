@@ -114,3 +114,44 @@ NP@10 diagnostic:
 
 Conclusion: PropAware does not yet clear the fair same-solver significance gate.
 
+
+## M3.6 Report
+
+M3.6 GATE: FAIL
+Reason: no variant has both healthy stress and significant PPR gain over TopoFull
+
+Diagnostics:
+- constrained pi pairs = 7,181 / total unordered node pairs = 1,999,000 (0.3592%)
+- inverse length ell=1/(pi+eps): min=0.990099, median=13.7931, max=89.648, max/median=6.5
+- ell distribution: `figures/m36_inverse_ell_hist.png`
+
+Paired vs TopoFull:
+| Variant | mean PPR diff | paired p(one-sided) | stress ratio | healthy stress |
+|---|---:|---:|---:|---:|
+| A_dense_lam0.1 | -0.0306473 | 0.896755 | 1.05 | True |
+| A_dense_lam0.3 | -0.0407842 | 0.987882 | 1.2 | True |
+| A_dense_lam1.0 | -0.0746138 | 0.999692 | 1.59 | False |
+| A_dense_lam3.0 | -0.0868605 | 0.99993 | 2.23 | False |
+| B_exp_sparse | -0.069964 | 0.997651 | 2.37 | False |
+| C_weight_alpha0.3 | -0.0489092 | 0.986705 | 1.04 | True |
+| C_weight_alpha1.0 | -0.0529507 | 0.991879 | 1.11 | True |
+| C_weight_alpha3.0 | -0.078013 | 0.998284 | 1.19 | True |
+
+Main metrics:
+| Config | PPR | stress | NP@10 |
+|---|---:|---:|---:|
+| A_dense_lam0.1 | 0.371573 +/- 0.0438 | 0.128638 +/- 0.0012 | 0.02468 +/- 0.00122 |
+| A_dense_lam0.3 | 0.361436 +/- 0.0282 | 0.147162 +/- 0.00193 | 0.02602 +/- 0.00068 |
+| A_dense_lam1.0 | 0.327606 +/- 0.0217 | 0.194713 +/- 0.00251 | 0.02606 +/- 0.00104 |
+| A_dense_lam3.0 | 0.31536 +/- 0.0171 | 0.273855 +/- 0.00164 | 0.02609 +/- 0.00122 |
+| B_exp_sparse | 0.332256 +/- 0.0303 | 0.290441 +/- 0.00113 | 0.00478 +/- 0.00119 |
+| C_weight_alpha0.3 | 0.353311 +/- 0.0289 | 0.127648 +/- 0.00129 | 0.02394 +/- 0.000624 |
+| C_weight_alpha1.0 | 0.34927 +/- 0.0252 | 0.135653 +/- 0.00284 | 0.02184 +/- 0.00192 |
+| C_weight_alpha3.0 | 0.324207 +/- 0.0291 | 0.14616 +/- 0.00426 | 0.01991 +/- 0.00219 |
+| TopoFull | 0.40222 +/- 0.00635 | 0.122687 +/- 0.0017 | 0.0283 +/- 0.00153 |
+
+Loss: `figures/m36_loss.png`
+Best/closest candidate figure: `figures/m36_best.png`
+
+Conclusion: No variant clears both requirements; likely need to return to M2 and re-estimate pi_ij.
+

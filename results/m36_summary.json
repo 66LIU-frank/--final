@@ -1,0 +1,25 @@
+{
+  "gate": "FAIL",
+  "gate_reasons": [
+    "no variant has both healthy stress and significant PPR gain over TopoFull"
+  ],
+  "diagnostics": {
+    "n_nodes": 2000,
+    "total_unordered_pairs": 1999000,
+    "pi_directed_pairs": 7181,
+    "pi_pair_to_total_unordered_ratio": 0.003592296148074037,
+    "inverse_ell_min": 0.9900990128517151,
+    "inverse_ell_median": 13.79310417175293,
+    "inverse_ell_max": 89.64803314208984,
+    "inverse_ell_max_to_median": 6.499482154846191
+  },
+  "best_candidate": "A_dense_lam0.1",
+  "per_seed": "/Users/shuguiliu/Documents/数学建模/final project/results/m36_metrics_per_seed.csv",
+  "summary": "/Users/shuguiliu/Documents/数学建模/final project/results/m36_metrics_summary.csv",
+  "paired_vs_topo": "/Users/shuguiliu/Documents/数学建模/final project/results/m36_paired_vs_topo.csv",
+  "figures": {
+    "inverse_ell": "/Users/shuguiliu/Documents/数学建模/final project/figures/m36_inverse_ell_hist.png",
+    "loss": "/Users/shuguiliu/Documents/数学建模/final project/figures/m36_loss.png",
+    "best": "/Users/shuguiliu/Documents/数学建模/final project/figures/m36_best.png"
+  }
+}
