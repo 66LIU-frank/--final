@@ -1,0 +1,13 @@
+seed: 42
+raw_dir: data/raw
+processed_dir: data/processed
+results_dir: results
+figures_dir: figures
+
+m0:
+  graph_edge_limit: 2000000
+  edge_reservoir_limit: 250000
+  path_sources: 32
+  clustering_trials: 1000
+  powerlaw_sample: 20000
+  m1_subgraph_nodes: 2000
