@@ -1,0 +1,23 @@
+{
+  "gate": "FAIL",
+  "gate_reasons": [
+    "no pi upgrade produced both healthy stress and significant PPR gain over TopoFull"
+  ],
+  "coverage": "/Users/shuguiliu/Documents/数学建模/final project/results/m2upgrade_coverage.csv",
+  "metrics": "/Users/shuguiliu/Documents/数学建模/final project/results/m2upgrade_metrics_summary.csv",
+  "paired": "/Users/shuguiliu/Documents/数学建模/final project/results/m2upgrade_paired_vs_topo.csv",
+  "best_by_coverage": {
+    "variant": "smoothed_prior_allpairs",
+    "lambda": 0.1,
+    "config": "smoothed_prior_allpairs_lam0.1",
+    "coverage_pct": 100.0,
+    "mean_diff": -0.00819422490897409,
+    "pvalue_greater": 0.885137179062694,
+    "stress_mean": 0.12357472189457137,
+    "stress_ratio_vs_topo": 1.0072394259806314,
+    "healthy_stress": true,
+    "significant_ppr_gain": false
+  },
+  "coverage_target_pct": 5.0,
+  "figure_coverage": "/Users/shuguiliu/Documents/数学建模/final project/figures/m2upgrade_coverage.png"
+}

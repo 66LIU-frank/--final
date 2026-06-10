@@ -155,3 +155,33 @@ Best/closest candidate figure: `figures/m36_best.png`
 
 Conclusion: No variant clears both requirements; likely need to return to M2 and re-estimate pi_ij.
 
+
+## M2 Pi Upgrade Report
+
+M2-UPGRADE GATE: FAIL
+Reason: no pi upgrade produced both healthy stress and significant PPR gain over TopoFull
+
+Coverage:
+- multilayer_6h: unordered_pairs=148,988, coverage=7.453%, directed_terms=176,854, cascades=3,051, events=18,481
+- smoothed_prior_allpairs: unordered_pairs=1,999,000, coverage=100.000%, directed_terms=1,999,000, cascades=2,379, events=10,586
+- time_decay_6h: unordered_pairs=74,563, coverage=3.730%, directed_terms=84,801, cascades=2,379, events=10,586
+- window_12h: unordered_pairs=95,575, coverage=4.781%, directed_terms=107,803, cascades=1,976, events=10,586
+- window_24h: unordered_pairs=108,899, coverage=5.448%, directed_terms=123,082, cascades=1,637, events=10,586
+Coverage figure: `figures/m2upgrade_coverage.png`
+
+Fixed solver: M3.6 A objective = TopoFull + lambda * propagation term, lambda in {0.1, 0.3}. TopoFull baseline and PPR holdout are unchanged; pi uses train side only.
+
+| Variant | lambda | unordered coverage | mean PPR diff vs TopoFull | paired p | stress | stress healthy |
+|---|---:|---:|---:|---:|---:|---|
+| multilayer_6h | 0.1 | 7.453% | -0.00610068 | 0.743565 | 0.127817 | True |
+| multilayer_6h | 0.3 | 7.453% | -0.00531625 | 0.74867 | 0.138304 | True |
+| smoothed_prior_allpairs | 0.1 | 100.000% | -0.00819422 | 0.885137 | 0.123575 | True |
+| smoothed_prior_allpairs | 0.3 | 100.000% | -0.0126693 | 0.862159 | 0.127352 | True |
+| time_decay_6h | 0.1 | 3.730% | -0.0016541 | 0.613588 | 0.127558 | True |
+| time_decay_6h | 0.3 | 3.730% | -0.03407 | 0.994978 | 0.13835 | True |
+| window_12h | 0.1 | 4.781% | -0.0115253 | 0.937758 | 0.127651 | True |
+| window_12h | 0.3 | 4.781% | -0.0385887 | 0.96335 | 0.138613 | True |
+| window_24h | 0.1 | 5.448% | -0.0304412 | 0.982708 | 0.127546 | True |
+| window_24h | 0.3 | 5.448% | -0.0497473 | 0.988043 | 0.138623 | True |
+
+Conclusion: Coverage can be raised, but PPR still does not beat TopoFull significantly; accept this as a negative result unless M2 pi is redefined more substantially.
