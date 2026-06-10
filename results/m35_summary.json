@@ -1,0 +1,42 @@
+{
+  "gate": "FAIL",
+  "gate_reasons": [
+    "PropAware mean PPR is not higher than TopoSGD",
+    "paired one-sided t-test p-value is not < 0.05"
+  ],
+  "graph": {
+    "nodes": 2000,
+    "edges": 8146,
+    "connected": true,
+    "density": 0.004075037518759379,
+    "avg_degree": 8.146
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "protocol": {
+    "pair_set": "matched nonzero train pi_ij directed pairs",
+    "init": "random",
+    "epochs": 1000,
+    "learning_rate": 0.03,
+    "toposgd": "ell=d_ij/median(d), weight=(1/d_ij^2)/mean",
+    "propaware": "ell=clipped(1/(pi+epsilon))/median, weight=pi/mean"
+  },
+  "paired_ppr_diff_mean": -0.0568015306378585,
+  "paired_ppr_diff_std": 0.05177370658007213,
+  "paired_t_statistic": -2.453215968531331,
+  "paired_ttest_pvalue_greater": 0.9648990797404674,
+  "files": {
+    "per_seed": "/Users/shuguiliu/Documents/数学建模/final project/results/m35_metrics_per_seed.csv",
+    "summary": "/Users/shuguiliu/Documents/数学建模/final project/results/m35_metrics_summary.csv",
+    "paired": "/Users/shuguiliu/Documents/数学建模/final project/results/m35_paired_ppr.csv",
+    "np_diagnostics": "/Users/shuguiliu/Documents/数学建模/final project/results/m35_np_diagnostics.csv",
+    "loss": "/Users/shuguiliu/Documents/数学建模/final project/figures/m35_loss.png",
+    "propaware": "/Users/shuguiliu/Documents/数学建模/final project/figures/m35_propaware.png",
+    "toposgd": "/Users/shuguiliu/Documents/数学建模/final project/figures/m35_toposgd.png"
+  }
+}

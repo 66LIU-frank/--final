@@ -85,6 +85,48 @@ def neighborhood_preservation(X: np.ndarray, graph_dist: np.ndarray, k: int = 10
     return float(np.mean(overlaps))
 
 
+def neighborhood_preservation_diagnostics(X: np.ndarray, graph_dist: np.ndarray, k: int = 10) -> dict[str, Any]:
+    geom = pairwise_euclidean(X)
+    graph_scores = graph_dist.copy()
+    geom_scores = geom.copy()
+    np.fill_diagonal(graph_scores, np.inf)
+    np.fill_diagonal(geom_scores, np.inf)
+    graph_knn = np.argpartition(graph_scores, kth=k - 1, axis=1)[:, :k]
+    geom_knn = np.argpartition(geom_scores, kth=k - 1, axis=1)[:, :k]
+    strict = []
+    tolerant = []
+    mean_graph_d = []
+    frac_d1 = []
+    frac_d2 = []
+    frac_d3 = []
+    kth_radii = []
+    tie_counts = []
+    for i in range(X.shape[0]):
+        gset = set(graph_knn[i])
+        q = geom_knn[i]
+        strict.append(len(gset.intersection(q)) / k)
+        kth_radius = float(np.partition(graph_scores[i], kth=k - 1)[k - 1])
+        kth_radii.append(kth_radius)
+        tie_counts.append(int(np.sum(graph_scores[i] <= kth_radius)))
+        q_graph_dist = graph_dist[i, q]
+        tolerant.append(float(np.mean(q_graph_dist <= kth_radius)))
+        mean_graph_d.append(float(np.mean(q_graph_dist)))
+        frac_d1.append(float(np.mean(q_graph_dist <= 1)))
+        frac_d2.append(float(np.mean(q_graph_dist <= 2)))
+        frac_d3.append(float(np.mean(q_graph_dist <= 3)))
+    return {
+        f"NP@{k}_strict": float(np.mean(strict)),
+        f"NP@{k}_tolerant_ties": float(np.mean(tolerant)),
+        "geom_knn_mean_graph_distance": float(np.mean(mean_graph_d)),
+        "geom_knn_frac_graph_dist_le_1": float(np.mean(frac_d1)),
+        "geom_knn_frac_graph_dist_le_2": float(np.mean(frac_d2)),
+        "geom_knn_frac_graph_dist_le_3": float(np.mean(frac_d3)),
+        "graph_knn_mean_kth_radius": float(np.mean(kth_radii)),
+        "graph_knn_mean_tie_count_at_kth_radius": float(np.mean(tie_counts)),
+        "graph_knn_median_tie_count_at_kth_radius": float(np.median(tie_counts)),
+    }
+
+
 def _orientation(a: np.ndarray, b: np.ndarray, c: np.ndarray) -> float:
     return float((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]))
 

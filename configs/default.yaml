@@ -34,3 +34,13 @@ m3:
   epsilon: 0.01
   ell_clip_quantile: 0.95
   np_k: 10
+
+m35:
+  seeds: [42, 43, 44, 45, 46]
+  init: random
+  epochs: 1000
+  learning_rate: 0.03
+  batch_size: 4096
+  epsilon: 0.01
+  ell_clip_quantile: 0.95
+  np_k: 10

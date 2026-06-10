@@ -78,3 +78,39 @@ Metrics: `results/m3_metrics_per_seed.csv`, `results/m3_metrics_summary.csv`
 
 Anti-circularity: layout uses only train pi_ij from `data/processed/m2_pi_train_edges.csv`; PPR uses only holdout cascades from `data/processed/m2_cascade_activations.csv`.
 
+
+## M3.5 Report
+
+M3.5 GATE: FAIL
+Reason: PropAware mean PPR is not higher than TopoSGD; paired one-sided t-test p-value is not < 0.05
+
+Protocol: same pair-SGD implementation, same random initialization per seed, same 1000 epochs. Pair set is matched nonzero train pi_ij directed pairs; TopoSGD uses ell=d_ij and w=1/d_ij^2 on those pairs, PropAware uses train pi_ij. PPR uses only holdout cascades.
+
+Paired PPR differences PropAware - TopoSGD:
+- seed 42: 0.0319451
+- seed 43: -0.0770645
+- seed 44: -0.103493
+- seed 45: -0.0706934
+- seed 46: -0.0647014
+Mean diff=-0.0568015, paired one-sided t-test p=0.964899
+
+| Layout | PPR | stress | NP@10 |
+|---|---:|---:|---:|
+| FA2 | 0.395065 +/- 0.0131 | 0.182941 +/- 0.00517 | 0.07537 +/- 0.00113 |
+| FR | 0.367416 +/- 0.0258 | 0.16467 +/- 0.00133 | 0.0526 +/- 0.00214 |
+| PropAware | 0.307418 +/- 0.0389 | 0.541515 +/- 0.0171 | 0.01857 +/- 0.00156 |
+| TopoSGD | 0.36422 +/- 0.0304 | 0.272201 +/- 0.00612 | 0.00758 +/- 0.000506 |
+
+Loss curve: `figures/m35_loss.png`
+Layouts: `figures/m35_propaware.png`, `figures/m35_toposgd.png`
+
+NP@10 diagnostic:
+| Layout | strict NP | tie-tolerant NP | geom kNN graph-dist<=2 | mean tie count |
+|---|---:|---:|---:|---:|
+| FA2 | 0.07537 | 0.18874 | 0.31199 | 81.4 |
+| FR | 0.0526 | 0.14716 | 0.28946 | 81.4 |
+| PropAware | 0.01857 | 0.06605 | 0.12 | 81.4 |
+| TopoSGD | 0.00758 | 0.07409 | 0.18232 | 81.4 |
+
+Conclusion: PropAware does not yet clear the fair same-solver significance gate.
+
