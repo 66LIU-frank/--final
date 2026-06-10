@@ -1,0 +1,63 @@
+{
+  "gate": "PASS",
+  "gate_reasons": [],
+  "activity": {
+    "events": 563069,
+    "actions": {
+      "MT": 171237,
+      "RE": 36902,
+      "RT": 354930
+    },
+    "min_ts": 1341100972,
+    "max_ts": 1341705593
+  },
+  "subgraph_nodes": 2000,
+  "subgraph_edges": 8146,
+  "cutoff_quantile": 0.7,
+  "cutoff": 1341435602,
+  "window_hours": 6,
+  "time_ranges": {
+    "train": {
+      "min_ts": 1341101732,
+      "max_ts": 1341435550,
+      "events": 10586
+    },
+    "holdout": {
+      "min_ts": 1341435625,
+      "max_ts": 1341700421,
+      "events": 1828
+    }
+  },
+  "filtered_actions": {
+    "RT": 12414,
+    "MT": 9137,
+    "RE": 874
+  },
+  "cascade_counts": {
+    "total": 3392,
+    "train": 2379,
+    "holdout": 1013,
+    "train_size_ge_min": 486,
+    "holdout_size_ge_min": 80
+  },
+  "pi_stats": {
+    "mean": 0.1754630274335051,
+    "median": 0.0625,
+    "min": 0.0011547344110854503,
+    "max": 1.0,
+    "std": 0.2624966908762211
+  },
+  "pi_coverage": {
+    "nonzero_directed_pairs": 7181,
+    "directed_edge_ratio": 0.44076847532531305,
+    "covered_undirected_edges": 7020,
+    "covered_undirected_edge_ratio": 0.8617726491529585
+  },
+  "files": {
+    "cascades": "/Users/shuguiliu/Documents/数学建模/final project/data/processed/m2_cascades.csv",
+    "activations": "/Users/shuguiliu/Documents/数学建模/final project/data/processed/m2_cascade_activations.csv",
+    "pi": "/Users/shuguiliu/Documents/数学建模/final project/data/processed/m2_pi_train_edges.csv",
+    "pi_hist": "/Users/shuguiliu/Documents/数学建模/final project/figures/m2_pi_hist.png",
+    "cascade_size": "/Users/shuguiliu/Documents/数学建模/final project/figures/m2_cascade_size.png"
+  }
+}

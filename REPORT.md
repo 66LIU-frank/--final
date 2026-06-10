@@ -38,3 +38,22 @@ Note: FA2 stress is 12.4% higher than FR here, while FA2 has fewer crossings and
 
 Figures: `figures/m1_fr.png`, `figures/m1_fa2.png`
 Metrics: `results/m1_metrics_per_seed.csv`, `results/m1_metrics_summary.csv`
+
+## M2 Report
+
+M2 GATE: PASS
+Reason: all M2 pass checks satisfied
+
+Cascade definition: RT time-window cascades on the 2,000-node M1 subgraph. In an RT event, `actor retweeted target`, so information flow is `target -> actor`. Window size = 6h.
+
+Cascade counts: total=3,392, train=2,379, holdout=1,013
+Time range: train[1341101732, 1341435550], cutoff=1341435602, holdout[1341435625, 1341700421]  (non-overlap=True)
+
+pi_ij: nonzero directed pairs=7,181, directed-edge ratio=44.08%, covered undirected edges=86.18%, mean/median=0.175463/0.0625
+pi histogram: `figures/m2_pi_hist.png`
+
+Holdout cascades usable for PPR (size >= 5) = 80
+Cascade size figure: `figures/m2_cascade_size.png`
+
+Anti-circularity: pi_ij is estimated only from train RT events. Holdout cascades are saved separately for M3 PPR and are not used in pi estimation.
+
