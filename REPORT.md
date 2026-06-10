@@ -185,3 +185,48 @@ Fixed solver: M3.6 A objective = TopoFull + lambda * propagation term, lambda in
 | window_24h | 0.3 | 5.448% | -0.0497473 | 0.988043 | 0.138623 | True |
 
 Conclusion: Coverage can be raised, but PPR still does not beat TopoFull significantly; accept this as a negative result unless M2 pi is redefined more substantially.
+
+## M4 Report
+
+Display layout: PropAware M3 FA2-initialized fine-tuning (`results/m3_positions_propaware_seed42.csv`).
+
+Leiden communities: 17
+Modularity Q: 0.4786
+Largest community: 396 / 2,000 nodes
+Top central nodes: 88(C2, k=356), 1988(C2, k=219), 677(C1, k=172), 38535(C3, k=132), 349(C1, k=147)
+
+Main figure: `figures/m4_community_main.png`
+Node table: `results/m4_nodes.csv`
+
+
+## M5 Report
+
+Seeds: 88, 1988, 677, 38535, 349
+IC: p_uv = 1 / k_v, 60 runs, final rho=0.218
+SIS: beta=0.080, recovery lambda=0.200, beta/lambda=0.400, peak rho=0.474, final rho=0.471
+
+Threshold proxy on 2,000-node subgraph: <k>=8.146, <k^2>=280.727, lambda_c=<k>/<k^2>=0.02902
+Full Higgs social layer lambda_c from M0: 0.000492
+
+Uncertainty map: `figures/m5_diffusion_uncertainty.png`
+Diffusion curves: `figures/m5_diffusion_curves.png`
+Node probabilities: `results/m5_ic_node_uncertainty.csv`
+
+
+## M6 Report
+
+IC influence model: p_uv = 1 / k_v on bidirected live-edge Monte Carlo (50 scenarios).
+Budget range: K=1..30
+
+Final sigma(S) at K=30:
+- CELF: 713.74 nodes
+- Degree: 691.82 nodes
+- PageRank: 692.18 nodes
+
+CELF gain: 3.2% vs Degree, 3.1% vs PageRank
+CELF top-5 seeds: 88, 1988, 38535, 677, 349
+CELF runtime: 0.12s
+
+Influence curve: `figures/m6_influence_maximization.png`
+Curves: `results/m6_influence_curves.csv`
+Seed sets: `results/m6_seed_sets.csv`

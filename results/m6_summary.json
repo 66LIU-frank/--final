@@ -1,0 +1,17 @@
+{
+  "module": "M6",
+  "k_max": 30,
+  "mc_runs": 50,
+  "ic_probability": "p_uv = 1 / degree(v) on bidirected live edges",
+  "celf_runtime_s": 0.11561298370361328,
+  "final_spread": {
+    "CELF": 713.74,
+    "Degree": 691.82,
+    "PageRank": 692.18
+  },
+  "celf_gain_vs_degree_pct": 3.168454222196515,
+  "celf_gain_vs_pagerank_pct": 3.114796729174496,
+  "figure": "/Users/shuguiliu/Documents/数学建模/final project/figures/m6_influence_maximization.png",
+  "curves": "/Users/shuguiliu/Documents/数学建模/final project/results/m6_influence_curves.csv",
+  "seeds": "/Users/shuguiliu/Documents/数学建模/final project/results/m6_seed_sets.csv"
+}

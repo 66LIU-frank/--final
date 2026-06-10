@@ -1,0 +1,27 @@
+{
+  "module": "M5",
+  "seed_nodes": [
+    88,
+    1988,
+    677,
+    38535,
+    349
+  ],
+  "ic_runs": 60,
+  "ic_steps": 25,
+  "sis_runs": 40,
+  "sis_steps": 60,
+  "ic_probability": "p_uv = 1 / degree(v) on bidirected edges",
+  "sis_beta": 0.08,
+  "sis_recovery_lambda": 0.2,
+  "sis_beta_over_recovery": 0.39999999999999997,
+  "subgraph_mean_degree": 8.146,
+  "subgraph_mean_degree_sq": 280.727,
+  "subgraph_lambda_c": 0.029017515237223356,
+  "full_social_lambda_c": 0.0004918303585668256,
+  "ic_final_rho_mean": 0.218225,
+  "sis_peak_rho_mean": 0.47409999999999997,
+  "sis_final_rho_mean": 0.47081249999999997,
+  "uncertainty_figure": "/Users/shuguiliu/Documents/数学建模/final project/figures/m5_diffusion_uncertainty.png",
+  "curve_figure": "/Users/shuguiliu/Documents/数学建模/final project/figures/m5_diffusion_curves.png"
+}

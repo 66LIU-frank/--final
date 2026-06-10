@@ -1,0 +1,95 @@
+{
+  "module": "M4",
+  "layout_source": "results/m3_positions_propaware_seed42.csv",
+  "communities": 17,
+  "modularity_Q": 0.4785864907495654,
+  "largest_community_size": 396,
+  "top_nodes": [
+    {
+      "node_id": 88,
+      "community": 2,
+      "degree": 356,
+      "pagerank": 0.017663419594040938,
+      "centrality": 1.0
+    },
+    {
+      "node_id": 1988,
+      "community": 2,
+      "degree": 219,
+      "pagerank": 0.010386226277959508,
+      "centrality": 0.6025996983149806
+    },
+    {
+      "node_id": 677,
+      "community": 1,
+      "degree": 172,
+      "pagerank": 0.008155281403049346,
+      "centrality": 0.4723186890685285
+    },
+    {
+      "node_id": 38535,
+      "community": 3,
+      "degree": 132,
+      "pagerank": 0.009134507413742754,
+      "centrality": 0.42703012337605173
+    },
+    {
+      "node_id": 349,
+      "community": 1,
+      "degree": 147,
+      "pagerank": 0.007082935823723916,
+      "centrality": 0.40562585661804046
+    },
+    {
+      "node_id": 3998,
+      "community": 2,
+      "degree": 141,
+      "pagerank": 0.006028845913218234,
+      "centrality": 0.3714617563743614
+    },
+    {
+      "node_id": 5226,
+      "community": 1,
+      "degree": 119,
+      "pagerank": 0.005320432853024999,
+      "centrality": 0.3181335571196957
+    },
+    {
+      "node_id": 1276,
+      "community": 1,
+      "degree": 87,
+      "pagerank": 0.003948743977126658,
+      "centrality": 0.23278754993822273
+    },
+    {
+      "node_id": 13808,
+      "community": 2,
+      "degree": 87,
+      "pagerank": 0.003882820189945014,
+      "centrality": 0.2312851126739363
+    },
+    {
+      "node_id": 519,
+      "community": 3,
+      "degree": 80,
+      "pagerank": 0.003913764283280129,
+      "centrality": 0.22015935867735803
+    },
+    {
+      "node_id": 6940,
+      "community": 0,
+      "degree": 79,
+      "pagerank": 0.0037513868037759896,
+      "centrality": 0.2147685509483339
+    },
+    {
+      "node_id": 11991,
+      "community": 2,
+      "degree": 78,
+      "pagerank": 0.003226769772455767,
+      "centrality": 0.20112211616094128
+    }
+  ],
+  "figure": "/Users/shuguiliu/Documents/数学建模/final project/figures/m4_community_main.png",
+  "nodes": "/Users/shuguiliu/Documents/数学建模/final project/results/m4_nodes.csv"
+}
