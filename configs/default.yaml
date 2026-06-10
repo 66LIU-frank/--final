@@ -11,3 +11,11 @@ m0:
   clustering_trials: 1000
   powerlaw_sample: 20000
   m1_subgraph_nodes: 2000
+
+m1:
+  seeds: [42, 43, 44]
+  fr_iterations: 250
+  fa2_iterations: 300
+  np_k: 10
+  crossing_sample_pairs: 250000
+  crossing_exact_pair_limit: 1000000

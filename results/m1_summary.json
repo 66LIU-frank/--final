@@ -1,0 +1,22 @@
+{
+  "gate": "PASS",
+  "gate_reasons": [],
+  "graph": {
+    "nodes": 2000,
+    "edges": 8146,
+    "connected": true,
+    "density": 0.004075037518759379,
+    "avg_degree": 8.146
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "per_seed_metrics": "/Users/shuguiliu/Documents/数学建模/final project/results/m1_metrics_per_seed.csv",
+  "summary_metrics": "/Users/shuguiliu/Documents/数学建模/final project/results/m1_metrics_summary.csv",
+  "figures": {
+    "FR": "/Users/shuguiliu/Documents/数学建模/final project/figures/m1_fr.png",
+    "FA2": "/Users/shuguiliu/Documents/数学建模/final project/figures/m1_fa2.png"
+  }
+}

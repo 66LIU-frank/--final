@@ -9,3 +9,4 @@ data/raw/*
 
 # Large intermediate caches can be regenerated.
 data/processed/*.cache
+results/*.npy

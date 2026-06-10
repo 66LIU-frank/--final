@@ -21,3 +21,20 @@ M1 subgraph prepared:
 
 Conclusion: Higgs layers loaded from SNAP; degree distributions are heavy-tailed. The SIS threshold proxy lambda_c=<k>/<k^2> is small, so M5 should test whether diffusion is easy to sustain on the observed topology.
 
+
+## M1 Report
+
+M1 GATE: PASS
+Reason: all M1 pass checks satisfied
+
+Subgraph: n=2,000, m=8,146, connected=True, density=0.004075
+
+| Layout | stress | crossings | NP@10 | time_s |
+|---|---:|---:|---:|---:|
+| FA2 | 0.185635 +/- 0.00503 | 1.26146e+06 +/- 3.06e+03 | 0.0757 +/- 0.00134 | 22.718 +/- 0.0362 |
+| FR | 0.165214 +/- 0.00139 | 1.65993e+06 +/- 3.9e+04 | 0.0521 +/- 0.00285 | 18.567 +/- 0.159 |
+
+Note: FA2 stress is 12.4% higher than FR here, while FA2 has fewer crossings and higher NP@10; keep this as a baseline caveat.
+
+Figures: `figures/m1_fr.png`, `figures/m1_fa2.png`
+Metrics: `results/m1_metrics_per_seed.csv`, `results/m1_metrics_summary.csv`
