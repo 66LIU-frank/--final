@@ -24,3 +24,13 @@ m2:
   cutoff_quantile: 0.70
   cascade_window_hours: 6
   min_ppr_cascade_size: 5
+
+m3:
+  seeds: [42, 43, 44]
+  init_layout: fa2
+  epochs: 1
+  learning_rate: 0.02
+  batch_size: 4096
+  epsilon: 0.01
+  ell_clip_quantile: 0.95
+  np_k: 10

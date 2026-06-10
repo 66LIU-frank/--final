@@ -57,3 +57,24 @@ Cascade size figure: `figures/m2_cascade_size.png`
 
 Anti-circularity: pi_ij is estimated only from train RT events. Holdout cascades are saved separately for M3 PPR and are not used in pi estimation.
 
+
+## M3 Report
+
+M3 GATE: PASS
+Reason: all M3 pass checks satisfied
+
+Initialization: FA2 baseline coordinates, then short train-pi propagation-aware SGD fine-tuning.
+
+Convergence curve: `figures/m3_loss.png`
+
+| Layout | PPR | stress | NP@10 |
+|---|---:|---:|---:|
+| FA2 | 0.389387 +/- 0.0111 | 0.185635 +/- 0.00503 | 0.0757 +/- 0.00134 |
+| FR | 0.366634 +/- 0.036 | 0.165214 +/- 0.00139 | 0.0521 +/- 0.00285 |
+| PropAware | 0.400758 +/- 0.00412 | 0.187017 +/- 0.0049 | 0.0709333 +/- 0.00215 |
+
+Propagation-aware layout: `figures/m3_propaware.png`
+Metrics: `results/m3_metrics_per_seed.csv`, `results/m3_metrics_summary.csv`
+
+Anti-circularity: layout uses only train pi_ij from `data/processed/m2_pi_train_edges.csv`; PPR uses only holdout cascades from `data/processed/m2_cascade_activations.csv`.
+

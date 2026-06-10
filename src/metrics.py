@@ -8,6 +8,8 @@ from typing import Any
 
 import networkx as nx
 import numpy as np
+import pandas as pd
+from scipy.stats import spearmanr
 
 from .utils import resolve_path, write_json
 
@@ -196,4 +198,58 @@ def graph_summary(G: nx.Graph) -> dict[str, Any]:
         "connected": bool(nx.is_connected(G)),
         "density": float(nx.density(G)),
         "avg_degree": float(np.mean([d for _, d in G.degree()])),
+    }
+
+
+def propagation_path_readability(
+    pos: dict[int, np.ndarray],
+    cascades_path: str | Path,
+    activations_path: str | Path,
+    *,
+    split: str = "holdout",
+    min_size: int = 5,
+    include_root: bool = True,
+) -> dict[str, Any]:
+    cascades = pd.read_csv(resolve_path(cascades_path))
+    activations = pd.read_csv(resolve_path(activations_path))
+    usable = cascades[(cascades["split"] == split) & (cascades["size"] >= min_size)]
+    usable_ids = set(usable["cascade_id"])
+    activations = activations[activations["cascade_id"].isin(usable_ids)]
+
+    scores: list[float] = []
+    skipped = 0
+    for cascade_id, group in activations.groupby("cascade_id"):
+        root = int(group["root"].iloc[0])
+        if root not in pos:
+            skipped += 1
+            continue
+        rows = []
+        for row in group.itertuples(index=False):
+            node = int(row.node_id)
+            if node not in pos:
+                continue
+            if not include_root and node == root:
+                continue
+            rows.append((node, float(row.activation_time)))
+        if len(rows) < min_size:
+            skipped += 1
+            continue
+        root_xy = pos[root]
+        distances = np.array([np.linalg.norm(pos[node] - root_xy) for node, _ in rows], dtype=float)
+        times = np.array([ts for _, ts in rows], dtype=float)
+        if np.unique(distances).size < 2 or np.unique(times).size < 2:
+            skipped += 1
+            continue
+        score = spearmanr(distances, times).statistic
+        if np.isfinite(score):
+            scores.append(float(score))
+        else:
+            skipped += 1
+    if not scores:
+        return {"PPR": float("nan"), "PPR_std": float("nan"), "cascades": 0, "skipped": skipped}
+    return {
+        "PPR": float(np.mean(scores)),
+        "PPR_std": float(np.std(scores, ddof=1)) if len(scores) > 1 else 0.0,
+        "cascades": int(len(scores)),
+        "skipped": int(skipped),
     }

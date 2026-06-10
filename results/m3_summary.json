@@ -1,0 +1,27 @@
+{
+  "gate": "PASS",
+  "gate_reasons": [],
+  "graph": {
+    "nodes": 2000,
+    "edges": 8146,
+    "connected": true,
+    "density": 0.004075037518759379,
+    "avg_degree": 8.146
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "anti_circularity": {
+    "pi_source": "/Users/shuguiliu/Documents/数学建模/final project/data/processed/m2_pi_train_edges.csv",
+    "ppr_source": "/Users/shuguiliu/Documents/数学建模/final project/data/processed/m2_cascade_activations.csv",
+    "ppr_split": "holdout"
+  },
+  "per_seed_metrics": "/Users/shuguiliu/Documents/数学建模/final project/results/m3_metrics_per_seed.csv",
+  "summary_metrics": "/Users/shuguiliu/Documents/数学建模/final project/results/m3_metrics_summary.csv",
+  "figures": {
+    "loss": "/Users/shuguiliu/Documents/数学建模/final project/figures/m3_loss.png",
+    "propaware": "/Users/shuguiliu/Documents/数学建模/final project/figures/m3_propaware.png"
+  }
+}
