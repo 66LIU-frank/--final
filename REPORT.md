@@ -122,6 +122,9 @@
 | 扩散不确定性 | `figures/m5_diffusion_uncertainty.png` | 展示激活概率与方差光晕 |
 | 扩散曲线 | `figures/m5_diffusion_curves.png` | 展示 IC / SIS 的 `rho(t)` |
 | 影响力最大化 | `figures/m6_influence_maximization.png` | 展示 CELF vs Degree vs PageRank |
+| M8 扩散快照 | `figures/m8_diffusion_snapshots.png` | 展示 IC 传播从早期到晚期如何铺开 |
+| M8 种子对照 | `figures/m8_seed_comparison.png` | 展示 CELF Top-5、度 Top-5、随机种子的传播曲线差异 |
+| M8 四层结构 | `figures/m8_layers_degree.png`, `figures/m8_layers_threshold.png` | 呼应四层重尾度分布与传播阈值解释 |
 
 ### 可主张的创新点
 
@@ -137,7 +140,7 @@
 
 ### 当前交付物
 
-- 核心脚本：`run_m0.py` 到 `run_m6.py`。
+- 核心脚本：`run_m0.py` 到 `run_m6.py`，增强可视化脚本 `run_m8.py`。
 - 诊断脚本：`run_m35.py`，`run_m36.py`，`run_m2_pi_upgrade.py`。
 - 处理后数据：`data/processed/`。
 - 图片：`figures/`。
@@ -376,3 +379,20 @@ CELF runtime: 0.12s
 Influence curve: `figures/m6_influence_maximization.png`
 Curves: `results/m6_influence_curves.csv`
 Seed sets: `results/m6_seed_sets.csv`
+
+## M8 Visual Enhancement Report
+
+Diffusion snapshots: `figures/m8_diffusion_snapshots.png`
+Observation: IC activation starts around CELF hubs and progressively fills nearby dense communities before reaching peripheral chains.
+
+Seed comparison: `figures/m8_seed_comparison.png`
+Observation: CELF Top-5 reaches final rho=0.211, Degree Top-5 reaches 0.199, and Random 5 reaches 0.024.
+
+Layer degree distributions: `figures/m8_layers_degree.png`
+Observation: all four layers show heavy-tailed degree patterns, with the social layer extending to the largest high-degree range.
+
+Layer thresholds: `figures/m8_layers_threshold.png`
+Observation: the social layer has the lowest lambda_c=0.000492, supporting the low-threshold diffusion explanation.
+
+Data: `results/m8_snapshot_node_times.csv`, `results/m8_seed_comparison_curves.csv`, `results/m8_summary.json`
+

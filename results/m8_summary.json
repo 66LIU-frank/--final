@@ -1,0 +1,44 @@
+{
+  "module": "M8",
+  "runs": 80,
+  "steps": 25,
+  "snapshot_runs": 80,
+  "celf_top5": [
+    88,
+    1988,
+    38535,
+    677,
+    349
+  ],
+  "degree_top5": [
+    88,
+    1988,
+    677,
+    349,
+    3998
+  ],
+  "random_top5": [
+    24750,
+    41796,
+    97478,
+    26153,
+    31681
+  ],
+  "final_rho": {
+    "CELF Top-5": 0.2105875,
+    "Degree Top-5": 0.19915,
+    "Random 5": 0.0236125
+  },
+  "layer_thresholds": {
+    "social": 0.0004918303585668256,
+    "retweet": 0.0016780405944250107,
+    "reply": 0.019863241152586482,
+    "mention": 0.001517476754695097
+  },
+  "figures": {
+    "snapshots": "/Users/shuguiliu/Documents/数学建模/final project/figures/m8_diffusion_snapshots.png",
+    "seed_comparison": "/Users/shuguiliu/Documents/数学建模/final project/figures/m8_seed_comparison.png",
+    "layers_degree": "/Users/shuguiliu/Documents/数学建模/final project/figures/m8_layers_degree.png",
+    "layers_threshold": "/Users/shuguiliu/Documents/数学建模/final project/figures/m8_layers_threshold.png"
+  }
+}
