@@ -20,9 +20,11 @@ run_m3.py         PropAware 展示版布局与 PPR
 run_m4.py         Leiden 社群主图
 run_m5.py         IC / SIS 扩散模拟与不确定性图
 run_m6.py         CELF 影响力最大化
+run_m8.py         报告增强图：扩散快照、种子对照、四层结构
+run_m9.py         报告增强图：PPR 前缀解释、动态关键节点漂移
 ```
 
-诊断脚本 `run_m35.py`、`run_m36.py` 和 `run_m2_pi_upgrade.py` 记录了严格对照实验和负结果，建议在最终报告中放入附录，不作为正文主线。
+诊断脚本 `run_m35.py`、`run_m36.py` 和 `run_m2_pi_upgrade.py` 记录了严格对照实验和负结果，建议在最终报告中放入附录，不作为正文主线。增强脚本 `run_m8.py`、`run_m9.py` 只使用既有干净结果补充报告图，不进入 M7，也不重测传播感知布局显著性。
 
 ## 环境安装
 
@@ -49,6 +51,8 @@ python run_m3.py
 python run_m4.py
 python run_m5.py
 python run_m6.py
+python run_m8.py   # 可选：报告级增强图
+python run_m9.py   # 可选：PPR 解释和动态漂移增强图
 ```
 
 说明：
@@ -71,6 +75,11 @@ python run_m6.py
 | M5 | `figures/m5_diffusion_uncertainty.png` | IC 激活概率 + 方差光晕 |
 | M5 | `figures/m5_diffusion_curves.png` | IC / SIS 传播曲线 |
 | M6 | `figures/m6_influence_maximization.png` | CELF vs Degree vs PageRank |
+| M8 | `figures/m8_diffusion_snapshots.png` | IC 传播早/中/晚快照 |
+| M8 | `figures/m8_seed_comparison.png` | CELF Top-5 vs Degree Top-5 vs Random 5 |
+| M8 | `figures/m8_layers_degree.png`, `figures/m8_layers_threshold.png` | 四层度分布与阈值对照 |
+| M9 | `figures/m9_ppr_prefix_curve.png` | PPR 随级联前缀比例变化 |
+| M9 | `figures/m9_temporal_keynode_shift.png` | 留出期关键传播节点漂移 |
 
 关键汇总文件：
 
@@ -80,6 +89,8 @@ python run_m6.py
 - `results/m4_summary.json`：Leiden 社群与模块度。
 - `results/m5_summary.json`：IC / SIS 模拟与阈值对照。
 - `results/m6_summary.json`：影响力最大化结果。
+- `results/m8_summary.json`：增强可视化的种子对照与四层阈值。
+- `results/m9_summary.json`：PPR 前缀敏感性与动态关键节点漂移。
 
 ## 当前主结论
 

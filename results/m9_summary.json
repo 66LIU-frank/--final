@@ -1,0 +1,71 @@
+{
+  "module": "M9",
+  "prefix_ratios": [
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "holdout_cascades": 1013,
+  "ppr_usable_holdout_cascades": 80,
+  "ppr_prefix": {
+    "propaware_full": 0.4007578771787104,
+    "fa2_full": 0.38938744446463547,
+    "propaware_90pct": 0.39695724410685784,
+    "propaware_60pct": 0.4167780371501535
+  },
+  "temporal_segments": {
+    "cascade_counts": {
+      "Early": 338,
+      "Middle": 337,
+      "Late": 338
+    },
+    "top5_nodes": {
+      "Early": [
+        38535,
+        13139,
+        54704,
+        62391,
+        492
+      ],
+      "Late": [
+        401447,
+        119333,
+        182906,
+        54301,
+        62391
+      ],
+      "Middle": [
+        59905,
+        35376,
+        2014,
+        2237,
+        378310
+      ]
+    },
+    "top10_jaccard": {
+      "Early_vs_Middle": 0.0,
+      "Middle_vs_Late": 0.1111111111111111,
+      "Early_vs_Late": 0.1111111111111111,
+      "all_three_overlap": 0.0
+    }
+  },
+  "figures": {
+    "ppr_prefix_curve": "/Users/shuguiliu/Documents/数学建模/final project/figures/m9_ppr_prefix_curve.png",
+    "temporal_keynode_shift": "/Users/shuguiliu/Documents/数学建模/final project/figures/m9_temporal_keynode_shift.png"
+  },
+  "data": {
+    "ppr_prefix_curves": "/Users/shuguiliu/Documents/数学建模/final project/results/m9_ppr_prefix_curves.csv",
+    "ppr_prefix_summary": "/Users/shuguiliu/Documents/数学建模/final project/results/m9_ppr_prefix_summary.csv",
+    "temporal_top_nodes": "/Users/shuguiliu/Documents/数学建模/final project/results/m9_temporal_top_nodes.csv",
+    "holdout_segments": "/Users/shuguiliu/Documents/数学建模/final project/results/m9_holdout_segments.csv"
+  }
+}

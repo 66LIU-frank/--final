@@ -125,6 +125,8 @@
 | M8 扩散快照 | `figures/m8_diffusion_snapshots.png` | 展示 IC 传播从早期到晚期如何铺开 |
 | M8 种子对照 | `figures/m8_seed_comparison.png` | 展示 CELF Top-5、度 Top-5、随机种子的传播曲线差异 |
 | M8 四层结构 | `figures/m8_layers_degree.png`, `figures/m8_layers_threshold.png` | 呼应四层重尾度分布与传播阈值解释 |
+| M9 PPR 前缀解释 | `figures/m9_ppr_prefix_curve.png` | 展示 PPR 随级联观测比例变化，增强指标可解释性 |
+| M9 动态关键节点 | `figures/m9_temporal_keynode_shift.png` | 展示留出期三段关键传播节点的漂移 |
 
 ### 可主张的创新点
 
@@ -395,4 +397,14 @@ Layer thresholds: `figures/m8_layers_threshold.png`
 Observation: the social layer has the lowest lambda_c=0.000492, supporting the low-threshold diffusion explanation.
 
 Data: `results/m8_snapshot_node_times.csv`, `results/m8_seed_comparison_curves.csv`, `results/m8_summary.json`
+
+## M9 Interpretability Enhancement Report
+
+PPR prefix sensitivity: `figures/m9_ppr_prefix_curve.png`
+Observation: early prefixes already give positive PPR, and the full-cascade point keeps PropAware highest (PropAware=0.401, FA2=0.389); the right panel shows how each layout's prefix score stabilizes toward its full-cascade PPR as more activations are observed.
+
+Temporal key-node drift: `figures/m9_temporal_keynode_shift.png`
+Observation: the holdout period is split into three balanced windows (338, 337, 338 cascades), and Top-10 active-node overlap is low (Early-Middle J=0.000, Middle-Late J=0.111), showing visible drift in key diffusion nodes.
+
+Data: `results/m9_ppr_prefix_curves.csv`, `results/m9_ppr_prefix_summary.csv`, `results/m9_temporal_top_nodes.csv`, `results/m9_holdout_segments.csv`, `results/m9_summary.json`
 
